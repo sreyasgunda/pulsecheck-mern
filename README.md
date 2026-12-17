@@ -14,9 +14,20 @@ A full-stack **MERN** uptime monitoring dashboard with a custom **Liquid Glass U
 - **Backend:** Node.js, Express, Mongoose, Nodemailer
 - **Database:** MongoDB Atlas
 
-## Local Setup
-
-### 1. Backend (`server/`)
-```bash
-cd server
-npm install
+## Application Architecture
+```text
+pulsecheck-mern/
+├── client/                  # React (Vite) Frontend - Liquid Glass UI
+│   └── src/
+│       ├── components/      # AddMonitorForm, MonitorCard
+│       ├── services/        # api.js (Axios client)
+│       ├── App.jsx          # State, filters & polling dashboard
+│       └── index.css        # Custom Liquid Glass styling
+└── server/                  # Node.js + Express Backend
+    ├── config/              # db.js (MongoDB Atlas connection)
+    ├── controllers/         # monitorController.js (CRUD, ping & alert logic)
+    ├── middleware/          # errorHandler.js (centralized error handling)
+    ├── models/              # Monitor.js (Mongoose schema)
+    ├── routes/              # monitorRoutes.js (REST API routes)
+    ├── utils/               # mailer.js (Nodemailer email alerts)
+    └── server.js            # Express app & 60s background scheduler
